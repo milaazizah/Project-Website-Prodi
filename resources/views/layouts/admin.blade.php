@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@yield('title', 'Admin Panel') - Ilmu Kelautan Untad</title>
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/custom.css') }}?v={{ filemtime(public_path('css/custom.css')) }}">
+</head>
+<body class="bg-light">
+
+<div class="d-lg-flex min-vh-100">
+
+    {{-- ===== SIDEBAR ===== --}}
+    <aside class="admin-sidebar flex-shrink-0">
+        <div class="admin-brand d-flex align-items-center justify-content-between">
+            <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-white text-decoration-none">
+                @if (file_exists(public_path('asset/img/LogoUntad.jpg')))
+                    <img src="{{ asset('asset/img/LogoUntad.jpg') }}" alt="" width="36" height="36"
+                         class="rounded-circle bg-white p-1 object-fit-contain">
+                @endif
+                <span class="fw-semibold letter-wide small">ADMIN PANEL</span>
+            </a>
+            <button class="btn btn-sm btn-outline-light d-lg-none" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menuAdmin"
+                    aria-controls="menuAdmin" aria-expanded="false" aria-label="Buka menu">
+                <i class="bi bi-list fs-5" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <nav id="menuAdmin" class="collapse d-lg-block" aria-label="Menu admin">
+            <ul class="nav flex-column admin-menu">
+                <li>
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="admin-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.berita.index') }}"
+                       class="admin-link {{ request()->routeIs('admin.berita.*') ? 'active' : '' }}">
+                        <i class="bi bi-newspaper" aria-hidden="true"></i> Berita 
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('admin.dosen.index') }}"
+                    class="admin-link {{ request()->routeIs('admin.dosen.*') ? 'active' : '' }}">
+                        <i class="bi bi-people" aria-hidden="true"></i> Dosen 
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('admin.kurikulum.index') }}"
+                    class="admin-link {{ request()->routeIs('admin.matakuliah.*') ? 'active' : '' }}">
+                        <i class="bi bi-journal-bookmark" aria-hidden="true"></i> Kurikulum
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.fasilitas.index') }}"
+                    class="admin-link {{ request()->routeIs('admin.fasilitas.*') ? 'active' : '' }}">
+                        <i class="bi bi-building" aria-hidden="true"></i> Fasilitas
+                    </a>
+                </li>
+            </ul>
+
+            <div class="admin-menu-bawah">
+                <a href="/" target="_blank" rel="noopener" class="admin-link">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Lihat Situs
+                </a>
+                {{-- Tombol logout dipasang setelah login dibuat:
+                <form action="{{ route('logout') }}" method="POST">@csrf
+                    <button class="admin-link w-100 border-0 bg-transparent text-start">
+                        <i class="bi bi-box-arrow-left"></i> Keluar
+                    </button>
+                </form> --}}
+            </div>
+        </nav>
+    </aside>
+
+    {{-- ===== KONTEN ===== --}}
+    <div class="flex-grow-1 min-w-0 admin-main">
+        <header class="admin-topbar d-flex align-items-center justify-content-between">
+            <div>
+                <h1 class="h5 fw-semibold text-navy mb-0">@yield('judul_halaman', 'Dashboard')</h1>
+                <nav aria-label="breadcrumb" class="d-none d-sm-block">
+                    <small class="text-muted">@yield('subjudul', 'Program Studi Ilmu Kelautan')</small>
+                </nav>
+            </div>
+            <span class="small text-muted d-none d-md-inline">
+                <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ now()->translatedFormat('d F Y') }}
+            </span>
+        </header>
+
+        <main class="admin-konten">
+            @if(session('success'))
+                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+                </div>
+            @endif
+
+            @yield('content')
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@stack('scripts')
+</body>
+</html>
