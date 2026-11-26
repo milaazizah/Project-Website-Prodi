@@ -13,6 +13,7 @@
 
     <!-- Aktifkan mode animasi hanya jika JavaScript berjalan (harus paling awal) -->
     <script>document.documentElement.classList.add('js');</script>
+    
 
     <!-- Font Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,8 +38,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-navy sticky-top shadow-sm navbar-untad" id="navbarUtama">
         <div class="container">
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
-                @if (file_exists(public_path('asset/img/LogoUntad.jpg')))
-                    <img src="{{ asset('asset/img/LogoUntad.jpg') }}" alt="Logo Universitas Tadulako" width="38" height="38">
+                @if (file_exists(public_path('asset/img/LogoUntad.png')))
+                    <img src="{{ asset('asset/img/LogoUntad.png') }}" alt="Logo Universitas Tadulako" width="38" height="38">
                 @endif
                 <span translate="no" class="notranslate">ILMU KELAUTAN UNTAD</span>
             </a>
@@ -49,12 +50,28 @@
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav align-items-lg-center">
                     <li class="nav-item"><a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="/">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->is('profil*') ? 'active' : '' }}" href="/profil">Profil</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->is('akademik*') ? 'active' : '' }}" href="/akademik">Akademik</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->is('dosen*') ? 'active' : '' }}" href="/dosen">Dosen dan Tendik</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->is('fasilitas*') ? 'active' : '' }}" href="/fasilitas">Fasilitas</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->is('berita*') ? 'active' : '' }}" href="/berita">Berita</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->is('kontak*') ? 'active' : '' }}" href="/kontak">Kontak</a></li>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle {{ request()->is('profil*', 'fasilitas*', 'mutu*') ? 'active' : '' }}"
+       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Prodi</a>
+    <ul class="dropdown-menu dropdown-menu-lg-end menu-untad">
+        <li><a class="dropdown-item {{ request()->is('profil*') ? 'active' : '' }}" href="/profil">Profil Prodi</a></li>
+        <li><a class="dropdown-item {{ request()->is('fasilitas*') ? 'active' : '' }}" href="/fasilitas">Fasilitas</a></li>
+        <li><a class="dropdown-item {{ request()->is('mutu*') ? 'active' : '' }}" href="/mutu">Penjaminan Mutu</a></li>
+    </ul>
+</li>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle {{ request()->is('akademik*', 'dosen*') ? 'active' : '' }}"
+       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Akademik</a>
+    <ul class="dropdown-menu dropdown-menu-lg-end menu-untad">
+        <li><a class="dropdown-item {{ request()->is('akademik*') ? 'active' : '' }}" href="/akademik">Kurikulum</a></li>
+        <li><a class="dropdown-item {{ request()->is('dosen*') ? 'active' : '' }}" href="/dosen">Dosen</a></li>
+    </ul>
+</li>
+
+<li class="nav-item"><a class="nav-link {{ request()->is('berita*') ? 'active' : '' }}" href="/berita">Berita</a></li>
+<li class="nav-item"><a class="nav-link {{ request()->is('kontak*') ? 'active' : '' }}" href="/kontak">Kontak</a></li>
 
                     <!-- Pilihan bahasa -->
                     <li class="nav-item ms-lg-3 my-2 my-lg-0">
@@ -84,11 +101,11 @@
                     <ul class="list-unstyled small mb-0 opacity-75">
                         <li class="d-flex gap-2 mb-2">
                             <i class="bi bi-geo-alt-fill flex-shrink-0" aria-hidden="true"></i>
-                            <span>Kampus Bumi Tadulako Tondo, Jl. Soekarno Hatta Km. 9, Palu, Sulawesi Tengah</span>
+                            <span>Jalan Soekarno Hatta Kilometer 9 Tondo, Mantikulore, Palu 94119</span>
                         </li>
                         <li class="d-flex gap-2">
                             <i class="bi bi-envelope-fill flex-shrink-0" aria-hidden="true"></i>
-                            <a href="mailto:ilmukelautan@untad.ac.id" class="footer-link" translate="no">ilmukelautan@untad.ac.id</a>
+                            <a href="mailto:ilmukelautanuntad@gmail.com" class="footer-link" translate="no">ilmukelautanuntad@gmail.com</a>
                         </li>
                     </ul>
                 </div>

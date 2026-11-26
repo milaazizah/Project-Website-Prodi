@@ -72,12 +72,13 @@
                         <a href="{{ route('admin.kurikulum.edit', $mk) }}" class="btn btn-sm btn-outline-primary" aria-label="Edit {{ $mk->nama }}">
                             <i class="bi bi-pencil-square" aria-hidden="true"></i>
                         </a>
-                        <form action="{{ route('admin.kurikulum.destroy', $mk) }}" method="POST" class="d-inline"
-                              onsubmit="return confirm('Yakin ingin menghapus mata kuliah ini?');">
+                        
+                        <form action="{{ route('admin.kurikulum.destroy', $mk) }}" method="POST"
+                            class="d-inline form-hapus" data-nama="{{ $mk->nama }}">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Hapus {{ $mk->nama }}">
-                                <i class="bi bi-trash" aria-hidden="true"></i>
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
                             </button>
                         </form>
                     </td>

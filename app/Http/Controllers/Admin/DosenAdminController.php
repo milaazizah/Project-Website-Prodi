@@ -16,8 +16,7 @@ class DosenAdminController extends Controller
             ->when($request->filled('q'), function ($q) use ($request) {
                 $kata = '%' . $request->q . '%';
                 $q->where(fn ($w) => $w->where('nama', 'like', $kata)
-                                       ->orWhere('bidang_keahlian', 'like', $kata)
-                                       ->orWhere('email', 'like', $kata));
+                                       ->orWhere('bidang_keahlian', 'like', $kata));
             })
             ->orderBy('nama')
             ->paginate(10)
@@ -78,7 +77,6 @@ class DosenAdminController extends Controller
         return $request->validate([
             'nama'            => 'required|string|max:255',
             'bidang_keahlian' => 'required|string|max:255',
-            'email'           => ['required', 'email', 'max:255', Rule::unique('dosens', 'email')->ignore($abaikanId)],
             'foto'            => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
     }

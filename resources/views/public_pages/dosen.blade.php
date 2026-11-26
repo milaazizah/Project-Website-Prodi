@@ -8,10 +8,10 @@
 <section class="hero hero-foto hero-foto-mini hero-gelombang position-relative section text-center overflow-hidden"
          style="--hero-img: url('{{ asset('asset/img/hero.jpg') }}')">
     <div class="container pb-4 position-relative">
-        <h1 class="judul-hero fw-semibold anim-masuk">Profil Program Studi Ilmu Kelautan</h1>
+        <h1 class="judul-hero fw-semibold anim-masuk">Dosen Program Studi</h1>
         <div class="accent-line mx-auto my-3 anim-masuk" style="--delay:.15s"></div>
         <p class="lead mb-0 mx-auto anim-masuk" style="max-width: 700px; --delay:.3s; opacity:.92;">
-            Mengenal lebih dekat sejarah, visi, misi, dan tata kelola departemen di bawah naungan Universitas Tadulako.
+            Lebih dekat dengan tenaga pengajar Program Studi Ilmu Kelautan Universitas Tadulako.
         </p>
     </div>
     <svg class="gelombang" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
@@ -38,12 +38,7 @@
                 <div class="card-body d-flex flex-column text-center p-3 p-lg-4">
                     <h2 class="h6 card-title fw-bold text-navy mb-3">{{ $dosen->nama }}</h2>
 
-                    <div class="mt-auto pt-3 border-top">
-                        <a href="mailto:{{ $dosen->email }}"
-                           class="btn btn-sm btn-outline-primary w-100 text-truncate">
-                            <i class="bi bi-envelope me-1" aria-hidden="true"></i>{{ $dosen->email }}
-                        </a>
-                    </div>
+                    
                 </div>
             </article>
         </div>

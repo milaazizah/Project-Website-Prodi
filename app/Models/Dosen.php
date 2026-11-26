@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Dosen extends Model
 {
-    protected $fillable = ['nama', 'bidang_keahlian', 'email', 'foto'];
+    protected $fillable = ['nama', 'bidang_keahlian', 'foto'];
 
     /** URL foto; bila kosong atau file hilang, pakai avatar inisial. */
     public function getFotoUrlAttribute(): string
@@ -19,5 +20,10 @@ class Dosen extends Model
 
         return 'https://ui-avatars.com/api/?name=' . urlencode($this->nama)
              . '&background=1D8FA6&color=fff&size=220';
+    }
+
+    public function anggotaGkm(): HasOne
+    {
+        return $this->hasOne(AnggotaGkm::class);
     }
 }

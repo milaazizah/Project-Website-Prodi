@@ -13,7 +13,7 @@
                     <div class="input-group">
                         <span class="input-group-text bg-white"><i class="bi bi-search" aria-hidden="true"></i></span>
                         <input type="search" name="q" value="{{ request('q') }}" class="form-control"
-                               placeholder="Cari nama, bidang keahlian, atau email..." aria-label="Cari dosen">
+                               placeholder="Cari nama atau bidang keahlian..." aria-label="Cari dosen">
                     </div>
                     <button class="btn btn-primary" type="submit">Cari</button>
                     @if(request()->filled('q'))
@@ -36,7 +36,6 @@
                     <th class="ps-4" style="width:60px">No</th>
                     <th>Dosen</th>
                     <th class="d-none d-md-table-cell">Bidang Keahlian</th>
-                    <th class="d-none d-lg-table-cell">Email</th>
                     <th class="text-end pe-4" style="width:140px">Aksi</th>
                 </tr>
             </thead>
@@ -56,9 +55,7 @@
                     <td class="d-none d-md-table-cell">
                         <span class="badge badge-kat badge-kat-penelitian">{{ $dosen->bidang_keahlian }}</span>
                     </td>
-                    <td class="d-none d-lg-table-cell">
-                        <a href="mailto:{{ $dosen->email }}" class="text-muted small text-decoration-none">{{ $dosen->email }}</a>
-                    </td>
+                    
                     <td class="text-end pe-4 text-nowrap">
                         <a href="{{ route('admin.dosen.edit', $dosen) }}" class="btn btn-sm btn-outline-primary" aria-label="Edit {{ $dosen->nama }}">
                             <i class="bi bi-pencil-square" aria-hidden="true"></i>

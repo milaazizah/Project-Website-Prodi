@@ -5,33 +5,22 @@
 @section('content')
 
 @php
-    // DATA CONTOH (statis). Nanti diganti data dari database.
-    $folder = 'asset/img/akreditasi/';
-
-    $utama = [
-        'judul'     => 'Akreditasi Sarjana Ilmu Kelautan (isi sesuai sertifikat)',
-        'peringkat' => 'Baik',
-        'tanggal'   => '17 Agustus 2025',
-        'gambar'    => 'sertifikat-terbaru.jpg',
+    $misi = [
+        'Menyelenggarakan pendidikan berkualitas pada bidang eksplorasi, konservasi dan mitigasi lingkungan laut yang berkelanjutan guna menghasilkan pembelajar yang kompeten dan adaptif.',
+        'Mengembangkan riset inovatif dalam bidang eksplorasi, konservasi dan mitigasi lingkungan laut yang unggul untuk mendukung pengelolaan sumber daya kelautan yang bereputasi internasional.',
+        'Melaksanakan pengabdian kepada masyarakat melalui penerapan ilmu kelautan berkelanjutan yang berbasis pada kebutuhan masyarakat pesisir dan pulau-pulau kecil.',
+        'Membangun kemitraan kolaboratif dengan berbagai institusi guna mengoptimalkan pelaksanaan tridharma perguruan tinggi dan pengelolaan lingkungan laut berkelanjutan.',
     ];
-
-    $riwayat = [
-        ['judul' => 'Akreditasi Sarjana Ilmu Kelautan (periode sebelumnya)', 'tanggal' => '11 Agustus 2020', 'gambar' => 'sertifikat-2020.jpg'],
-        ['judul' => 'Akreditasi Sarjana Ilmu Kelautan (periode sebelumnya)', 'tanggal' => '20 Mei 2016',     'gambar' => 'sertifikat-2016.jpg'],
-    ];
-
-    // Cek apakah file gambar benar-benar ada
-    $ada = fn ($file) => file_exists(public_path($folder . $file));
 @endphp
 
-<!-- ===== HEADER HALAMAN ===== -->
+<!-- ===== HEADER ===== -->
 <section class="hero hero-foto hero-foto-mini hero-gelombang position-relative section text-center overflow-hidden"
          style="--hero-img: url('{{ asset('asset/img/hero.jpg') }}')">
     <div class="container pb-4 position-relative">
         <h1 class="judul-hero fw-semibold anim-masuk">Profil Program Studi Ilmu Kelautan</h1>
         <div class="accent-line mx-auto my-3 anim-masuk" style="--delay:.15s"></div>
-        <p class="lead mb-0 mx-auto anim-masuk" style="max-width: 700px; --delay:.3s; opacity:.92;">
-            Mengenal lebih dekat sejarah, visi, misi, dan tata kelola departemen di bawah naungan Universitas Tadulako.
+        <p class="lead mb-0 mx-auto anim-masuk" style="max-width:700px; --delay:.3s; opacity:.92;">
+            Mengenal lebih dekat sejarah, visi, misi, dan akreditasi program studi.
         </p>
     </div>
     <svg class="gelombang" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
@@ -39,119 +28,159 @@
     </svg>
 </section>
 
-<div class="container section">
+<!-- ===== SEJARAH ===== -->
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <span class="label-bagian reveal"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>Sejarah Singkat</span>
+                <h2 class="section-title h3 fw-semibold text-navy mt-2 mb-4 reveal" style="--delay:.1s">Mengenal Lebih Dekat Program Studi Ilmu Kelautan Universitas Tadulako</h2>
 
-    <!-- ===== SEJARAH & VISI MISI ===== -->
-    <div class="row g-4 mb-4 mb-lg-5">
-        <div class="col-md-6 reveal">
-            <div class="card h-100 shadow-sm border-0 p-4 kartu-aksen card-hover">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <span class="ikon-bulat"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
-                    <h2 class="h4 text-navy fw-bold mb-0">Sejarah Singkat</h2>
-                </div>
-                <p class="text-secondary mb-0" style="line-height:1.8;">
-                    Program Studi Ilmu Kelautan Universitas Tadulako didirikan untuk menjawab tantangan dan menggali potensi besar kemaritiman di kawasan timur Indonesia. Berkomitmen dalam mencetak lulusan yang handal di bidang riset, konservasi, dan teknologi kelautan yang berdaya saing.
+                <p class="text-secondary teks-rata reveal" style="line-height:1.9; --delay:.2s">
+                    Program Studi Ilmu Kelautan Universitas Tadulako merupakan salah satu program studi di bawah naungan Fakultas Peternakan dan Perikanan yang resmi berdiri pada 8 Juli 2024. Pembentukan program studi ini dilatarbelakangi oleh potensi sumber daya pesisir dan laut Provinsi Sulawesi Tengah yang sangat besar, serta kebutuhan akan sumber daya manusia yang kompeten dalam bidang ilmu kelautan. Secara geografis, Sulawesi Tengah memiliki wilayah perairan strategis, seperti Selat Makassar, Laut Sulawesi, Teluk Tomini, dan Teluk Tolo, yang menyimpan potensi ekosistem dan sumber daya kelautan yang beragam.
+                </p>
+                <p class="text-secondary teks-rata reveal" style="line-height:1.9; --delay:.3s">
+                    Kehadiran Program Studi Ilmu Kelautan merupakan upaya Universitas Tadulako dalam mengembangkan pendidikan, penelitian, dan pengabdian kepada masyarakat di bidang kelautan, sekaligus menjawab berbagai tantangan pengelolaan wilayah pesisir dan laut, seperti pencemaran, degradasi ekosistem, perubahan iklim, serta konservasi sumber daya laut. Program studi ini diarahkan untuk menghasilkan lulusan yang memiliki kompetensi dalam eksplorasi, konservasi, dan mitigasi lingkungan laut secara berkelanjutan.
                 </p>
             </div>
         </div>
+    </div>
+</section>
 
-        <div class="col-md-6 reveal" style="--delay:.15s">
-            <div class="card h-100 shadow-sm border-0 p-4 kartu-aksen card-hover">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <span class="ikon-bulat"><i class="bi bi-compass" aria-hidden="true"></i></span>
-                    <h2 class="h4 text-navy fw-bold mb-0">Visi &amp; Misi</h2>
-                </div>
-
-                <h3 class="fw-bold text-ocean fs-6 text-uppercase letter-wide mb-2">Visi</h3>
-                <p class="text-secondary small blok-visi fst-italic mb-4">
-                    "Menjadi program studi yang unggul dan inovatif dalam pengembangan ilmu pengetahuan dan teknologi kelautan berbasis wilayah kepulauan dan pesisir."
+<!-- ===== VISI (pita gelap) ===== -->
+<section class="visi-band section position-relative overflow-hidden text-white">
+    <i class="bi bi-compass visi-watermark" aria-hidden="true"></i>
+    <div class="container position-relative">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 text-center">
+                <span class="label-hero reveal"><i class="bi bi-eye-fill me-1" aria-hidden="true"></i>Visi</span>
+                <i class="bi bi-quote visi-kutip d-block mt-3 reveal" style="--delay:.1s" aria-hidden="true"></i>
+                <p class="visi-teks reveal reveal-fokus mb-0" style="--delay:.2s">
+                    Menjadi Pusat Pendidikan dan Pengembangan Ilmu Kelautan Bereputasi Internasional yang
+                    Berorientasi pada <span class="sorot">Eksplorasi, Konservasi dan Mitigasi</span>
+                    Lingkungan Laut Berkelanjutan.
                 </p>
-
-                <h3 class="fw-bold text-ocean fs-6 text-uppercase letter-wide mb-2">Misi</h3>
-                <ul class="list-unstyled text-secondary small mb-0">
-                    <li class="d-flex gap-2 mb-2 reveal" style="--delay:.3s">
-                        <i class="bi bi-check-circle-fill text-ocean flex-shrink-0 mt-1" aria-hidden="true"></i>
-                        <span>Menyelenggarakan pendidikan tinggi kelautan yang berkualitas dan profesional.</span>
-                    </li>
-                    <li class="d-flex gap-2 mb-2 reveal" style="--delay:.45s">
-                        <i class="bi bi-check-circle-fill text-ocean flex-shrink-0 mt-1" aria-hidden="true"></i>
-                        <span>Mengembangkan riset kolaboratif di bidang kelautan dan pesisir yang solutif.</span>
-                    </li>
-                    <li class="d-flex gap-2 reveal" style="--delay:.6s">
-                        <i class="bi bi-check-circle-fill text-ocean flex-shrink-0 mt-1" aria-hidden="true"></i>
-                        <span>Melaksanakan pengabdian kepada masyarakat berbasis potensi bahari lokal.</span>
-                    </li>
-                </ul>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- ===== AKREDITASI PROGRAM STUDI ===== -->
-    <div class="mt-5 mb-4 reveal">
-        <h2 class="section-title h2 fw-semibold text-navy">
-            Akreditasi <span class="teks-merah">Program Studi</span>
-        </h2>
+<!-- ===== MISI ===== -->
+<section class="section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="mb-4 reveal">
+                    <span class="label-bagian"><i class="bi bi-flag-fill me-1" aria-hidden="true"></i>Misi</span>
+                    <h2 class="section-title h3 fw-semibold text-navy mt-2">Langkah Kami Mewujudkan Visi</h2>
+                </div>
+
+                <ol class="misi-daftar list-unstyled mb-0">
+                    @foreach($misi as $m)
+                    <li class="misi-item reveal reveal-kiri" style="--delay: {{ $loop->index * 0.15 }}s">
+                        <span class="misi-no">{{ $loop->iteration }}</span>
+                        <p class="mb-0 teks-rata">{{ $m }}</p>
+                    </li>
+                    @endforeach
+                </ol>
+            </div>
+        </div>
     </div>
+</section>
 
-    <!-- Sertifikat utama -->
-    <figure class="sertifikat-utama mb-5 reveal">
-        @if($ada($utama['gambar']))
-            <button type="button" class="sertifikat-btn"
-                    data-sertifikat="{{ asset($folder . $utama['gambar']) }}"
-                    data-judul="{{ $utama['judul'] }}"
-                    aria-label="Perbesar {{ $utama['judul'] }}">
-                <img src="{{ asset($folder . $utama['gambar']) }}" alt="{{ $utama['judul'] }}">
-                <span class="sertifikat-zoom"><i class="bi bi-zoom-in" aria-hidden="true"></i></span>
-            </button>
-        @else
-            <div class="sertifikat-kosong"><i class="bi bi-patch-check" aria-hidden="true"></i><span>Sertifikat belum diunggah</span></div>
+<!-- ===== AKREDITASI ===== -->
+<section class="section pt-0">
+    <div class="container">
+        <div class="mb-4 reveal">
+            <h2 class="section-title h2 fw-semibold text-navy">
+                Akreditasi <span class="teks-merah">Program Studi</span>
+            </h2>
+        </div>
+
+        @if($utama)
+        <div class="card border-0 shadow-sm kartu-aksen mb-4 reveal">
+            <div class="card-body p-4 p-lg-5">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-8">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <span class="ikon-bulat ikon-besar ikon-emas"><i class="bi bi-patch-check-fill" aria-hidden="true"></i></span>
+                            <div>
+                                <h3 class="h5 fw-bold text-navy mb-1">{{ $utama->judul }}</h3>
+                                @if($utama->peringkat)
+                                    <span class="akreditasi-lencana akreditasi-nilai">{{ $utama->peringkat }}</span>
+                                @endif
+                            </div>
+                        </div>
+                        <dl class="row mb-0 small">
+                            <dt class="col-sm-4 text-secondary fw-semibold">Lembaga</dt>
+                            <dd class="col-sm-8">{{ $utama->lembaga }}</dd>
+                            @if($utama->nomor_sk)
+                                <dt class="col-sm-4 text-secondary fw-semibold">Nomor SK</dt>
+                                <dd class="col-sm-8" translate="no">{{ $utama->nomor_sk }}</dd>
+                            @endif
+                            <dt class="col-sm-4 text-secondary fw-semibold">Tanggal terbit</dt>
+                            <dd class="col-sm-8">{{ $utama->tanggal->translatedFormat('d F Y') }}</dd>
+                            @if($utama->masa_berlaku)
+                                <dt class="col-sm-4 text-secondary fw-semibold">Masa berlaku</dt>
+                                <dd class="col-sm-8 mb-0">{{ $utama->masa_berlaku }}</dd>
+                            @endif
+                        </dl>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-primary fw-semibold btn-sk"
+                                    data-pdf="{{ asset('storage/' . $utama->file) }}" data-judul="{{ $utama->judul }}">
+                                <i class="bi bi-eye me-1" aria-hidden="true"></i>Lihat SK
+                            </button>
+                            <a href="{{ asset('storage/' . $utama->file) }}" download class="btn btn-outline-primary fw-semibold">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i>Unduh PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if($riwayat->isNotEmpty())
+            <h3 class="riwayat-judul mb-3 reveal"><span class="teks-merah">//</span> Riwayat Akreditasi Prodi</h3>
+            <div class="list-group shadow-sm reveal">
+                @foreach($riwayat as $r)
+                <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+                    <div>
+                        <div class="fw-semibold text-navy">{{ $r->judul }}</div>
+                        <div class="small text-muted">{{ $r->tanggal->translatedFormat('d F Y') }}</div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-primary btn-sk"
+                                data-pdf="{{ asset('storage/' . $r->file) }}" data-judul="{{ $r->judul }}">Lihat</button>
+                        <a href="{{ asset('storage/' . $r->file) }}" download class="btn btn-sm btn-outline-secondary">Unduh</a>
+                    </div>
+                </div>
+                @endforeach
+            </div>
         @endif
-
-        <figcaption class="text-center mt-3">
-            <div class="fw-semibold text-navy">{{ $utama['judul'] }}</div>
-            <span class="akreditasi-lencana akreditasi-nilai my-2">Peringkat {{ $utama['peringkat'] }}</span>
-            <div class="small text-muted">{{ $utama['tanggal'] }}</div>
-        </figcaption>
-    </figure>
-
-    <!-- Riwayat akreditasi -->
-    <h3 class="riwayat-judul mb-4 reveal"><span class="teks-merah">//</span> Riwayat Akreditasi Prodi</h3>
-    <div class="row g-4 mb-5 justify-content-center sertifikat-grid">
-        @foreach($riwayat as $r)
-        <div class="col-12 col-sm-6 col-lg-4 reveal" style="--delay: {{ ($loop->index % 3) * 0.1 }}s;">
-            <figure class="sertifikat-kartu h-100 mb-0">
-                @if($ada($r['gambar']))
-                    <button type="button" class="sertifikat-btn"
-                            data-sertifikat="{{ asset($folder . $r['gambar']) }}"
-                            data-judul="{{ $r['judul'] }}"
-                            aria-label="Perbesar {{ $r['judul'] }}">
-                        <img src="{{ asset($folder . $r['gambar']) }}" alt="{{ $r['judul'] }}" loading="lazy">
-                        <span class="sertifikat-zoom"><i class="bi bi-zoom-in" aria-hidden="true"></i></span>
-                    </button>
-                @else
-                    <div class="sertifikat-kosong"><i class="bi bi-patch-check" aria-hidden="true"></i><span>Sertifikat belum diunggah</span></div>
-                @endif
-                <figcaption class="text-center mt-3">
-                    <div class="fw-semibold text-ocean small">{{ $r['judul'] }}</div>
-                    <div class="small text-muted mt-1">{{ $r['tanggal'] }}</div>
-                </figcaption>
-            </figure>
-        </div>
-        @endforeach
+        @else
+            <div class="text-center py-5 text-muted">Data akreditasi belum tersedia.</div>
+        @endif
     </div>
+</section>
 
-</div>
-
-<!-- Jendela perbesar sertifikat -->
-<div class="modal fade" id="modalSertifikat" tabindex="-1" aria-labelledby="judulSertifikat" aria-hidden="true">
+<!-- Jendela pratinjau PDF -->
+<div class="modal fade" id="modalSk" tabindex="-1" aria-labelledby="judulSk" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
         <div class="modal-content border-0">
             <div class="modal-header">
-                <h2 class="modal-title h6" id="judulSertifikat"></h2>
+                <h2 class="modal-title h6" id="judulSk"></h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
-            <div class="modal-body text-center p-2 p-md-3">
-                <img src="" alt="" id="gambarSertifikat" class="img-fluid">
+            <div class="modal-body p-0">
+                <iframe id="bingkaiSk" title="Pratinjau SK akreditasi" class="w-100 border-0" style="height:75vh"></iframe>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <a id="tabBaruSk" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Buka di tab baru
+                </a>
             </div>
         </div>
     </div>
@@ -161,16 +190,19 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const modal = new bootstrap.Modal(document.getElementById('modalSertifikat'));
-        document.querySelectorAll('.sertifikat-btn').forEach(function (btn) {
+        const el = document.getElementById('modalSk');
+        const modal = new bootstrap.Modal(el);
+        const bingkai = document.getElementById('bingkaiSk');
+
+        document.querySelectorAll('.btn-sk').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                const img = document.getElementById('gambarSertifikat');
-                img.src = btn.dataset.sertifikat;
-                img.alt = btn.dataset.judul;
-                document.getElementById('judulSertifikat').textContent = btn.dataset.judul;
+                bingkai.src = btn.dataset.pdf;
+                document.getElementById('tabBaruSk').href = btn.dataset.pdf;
+                document.getElementById('judulSk').textContent = btn.dataset.judul;
                 modal.show();
             });
         });
+        el.addEventListener('hidden.bs.modal', function () { bingkai.src = 'about:blank'; });
     });
 </script>
 @endpush

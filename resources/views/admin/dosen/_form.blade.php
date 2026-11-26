@@ -1,84 +1,132 @@
 @if($errors->any())
-    <div class="alert alert-danger">
-        <strong>Periksa kembali isian Anda:</strong>
-        <ul class="mb-0 small mt-1">
-            @foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach
-        </ul>
+    <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+        <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-exclamation-triangle-fill fs-5 mt-1 flex-shrink-0" aria-hidden="true"></i>
+            <div>
+                <div class="fw-semibold">Periksa kembali isian Anda:</div>
+                <ul class="mb-0 small mt-1">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
     </div>
 @endif
 
-<div class="mb-3">
-    <label for="nama" class="form-label fw-semibold text-navy">Nama Lengkap (beserta gelar)</label>
-    <input type="text" id="nama" name="nama" required maxlength="255"
-           class="form-control @error('nama') is-invalid @enderror"
-           value="{{ old('nama', $dosen->nama ?? '') }}"
-           placeholder="Contoh: Dr. Nama Dosen, S.Kel., M.Si.">
-    @error('nama') <div class="invalid-feedback">{{ $message }}</div> @enderror
-</div>
-
-<div class="row g-3 mb-3">
-    <div class="col-md-6">
-        <label for="bidang_keahlian" class="form-label fw-semibold text-navy">Bidang Keahlian</label>
-        <input type="text" id="bidang_keahlian" name="bidang_keahlian" required maxlength="255"
-               class="form-control @error('bidang_keahlian') is-invalid @enderror"
-               value="{{ old('bidang_keahlian', $dosen->bidang_keahlian ?? '') }}"
-               placeholder="Contoh: Oseanografi Fisika">
-        @error('bidang_keahlian') <div class="invalid-feedback">{{ $message }}</div> @enderror
+<div class="card border shadow-sm bg-white w-100">
+    <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
+        <span class="fw-semibold text-dark">
+            <i class="bi bi-person-vcard text-primary me-2" aria-hidden="true"></i>Informasi Profil Dosen
+        </span>
+        <span class="small text-secondary"><span class="text-danger">*</span> Wajib diisi</span>
     </div>
-    <div class="col-md-6">
-        <label for="email" class="form-label fw-semibold text-navy">Email</label>
-        <input type="email" id="email" name="email" required maxlength="255"
-               class="form-control @error('email') is-invalid @enderror"
-               value="{{ old('email', $dosen->email ?? '') }}"
-               placeholder="nama@untad.ac.id">
-        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
-    </div>
-</div>
 
-<div class="mb-4">
-    <label for="foto" class="form-label fw-semibold text-navy">
-        Foto <span class="text-muted fw-normal">(opsional)</span>
-    </label>
-
-    <div class="d-flex flex-column flex-sm-row gap-3 align-items-start">
-        <div class="preview-gambar preview-bulat">
-            @if(!empty($dosen))
-                <img src="{{ $dosen->foto_url }}" alt="Foto saat ini" id="previewImg">
-            @else
-                <img src="" alt="Pratinjau foto" id="previewImg" hidden>
-                <span id="previewKosong"><i class="bi bi-person" aria-hidden="true"></i></span>
-            @endif
-        </div>
-        <div class="flex-grow-1 w-100">
-            <input type="file" id="foto" name="foto" accept="image/jpeg,image/png"
-                   class="form-control @error('foto') is-invalid @enderror">
-            @error('foto') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            <div class="form-text">
-                Format JPG atau PNG, maksimal 2 MB. Foto persegi (rasio 1:1) hasilnya paling rapi.
-                @if(!empty($dosen?->foto)) Biarkan kosong jika tidak ingin mengganti foto. @endif
+    <div class="card-body p-4">
+        <div class="mb-3">
+            <label for="nama" class="form-label fw-semibold text-dark">
+                Nama Lengkap<span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+                <span class="input-group-text bg-light text-secondary">
+                    <i class="bi bi-person-badge" aria-hidden="true"></i>
+                </span>
+                <input type="text" id="nama" name="nama" required maxlength="255"
+                       class="form-control @error('nama') is-invalid @enderror"
+                       value="{{ old('nama', $dosen->nama ?? '') }}"
+                       placeholder="Nama lengkap beserta gelar">
+                @error('nama')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
         </div>
-    </div>
-</div>
 
-<div class="d-flex justify-content-end gap-2 border-top pt-3">
-    <a href="{{ route('admin.dosen.index') }}" class="btn btn-light border px-4">Batal</a>
-    <button type="submit" class="btn btn-ocean px-4 fw-semibold">
-        <i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ $tombol ?? 'Simpan' }}
-    </button>
+        <div class="row g-3 mb-4 pb-2 border-bottom">
+            <div class="col-md-6">
+                <label for="bidang_keahlian" class="form-label fw-semibold text-dark">
+                    Bidang Keahlian <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light text-secondary">
+                        <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    </span>
+                    <input type="text" id="bidang_keahlian" name="bidang_keahlian" required maxlength="255"
+                           class="form-control @error('bidang_keahlian') is-invalid @enderror"
+                           value="{{ old('bidang_keahlian', $dosen->bidang_keahlian ?? '') }}"
+                           placeholder="Bidang keahlian">
+                    @error('bidang_keahlian')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+
+            
+        </div>
+
+        <div class="mb-4">
+            <label for="foto" class="form-label fw-semibold text-dark">
+                Foto <span class="badge text-bg-light border text-secondary fw-normal ms-1">Opsional</span>
+            </label>
+
+            <div class="p-3 border rounded-3 bg-light d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
+                <div class="d-flex align-items-center justify-content-center rounded-circle bg-white border shadow-sm overflow-hidden flex-shrink-0"
+                     style="width: 84px; height: 84px;" id="previewBox">
+                    @if(!empty($dosen))
+                        <img src="{{ $dosen->foto_url }}" alt="Foto saat ini"
+                             id="previewImg" class="w-100 h-100 object-fit-cover">
+                    @else
+                        <img src="" alt="Pratinjau foto" id="previewImg"
+                             class="w-100 h-100 object-fit-cover" hidden>
+                        <span id="previewKosong" class="text-secondary fs-3">
+                            <i class="bi bi-person" aria-hidden="true"></i>
+                        </span>
+                    @endif
+                </div>
+
+                <div class="flex-grow-1 w-100">
+                    <input type="file" id="foto" name="foto" accept="image/jpeg,image/png"
+                           class="form-control bg-white @error('foto') is-invalid @enderror">
+                    @error('foto')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    <div class="form-text mb-0">
+                        Format JPG atau PNG, maksimal 2 MB.
+                        @if(!empty($dosen?->foto))
+                            Biarkan kosong jika tidak ingin mengganti foto.
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 border-top pt-3 mt-4">
+            <a href="{{ route('admin.dosen.index') }}" class="btn btn-outline-secondary px-4">
+                <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Batal
+            </a>
+            <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                <i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ $tombol ?? 'Simpan' }}
+            </button>
+        </div>
+    </div>
 </div>
 
 @push('scripts')
 <script>
-    // Pratinjau foto sebelum diunggah
-    document.getElementById('foto').addEventListener('change', function () {
-        const file = this.files[0];
+    document.addEventListener('DOMContentLoaded', function () {
+        const inputFoto = document.getElementById('foto');
         const img = document.getElementById('previewImg');
         const kosong = document.getElementById('previewKosong');
-        if (!file) return;
-        img.src = URL.createObjectURL(file);
-        img.hidden = false;
-        if (kosong) kosong.hidden = true;
+
+        if (inputFoto && img) {
+            inputFoto.addEventListener('change', function () {
+                const file = this.files[0];
+                if (!file) return;
+                img.src = URL.createObjectURL(file);
+                img.hidden = false;
+                if (kosong) kosong.hidden = true;
+            });
+        }
     });
 </script>
 @endpush

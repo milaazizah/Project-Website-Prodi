@@ -7,6 +7,7 @@
     <title>@yield('title', 'Admin Panel') - Ilmu Kelautan Untad</title>
 
     <script>document.documentElement.classList.add('js');</script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,8 +24,10 @@
     <aside class="admin-sidebar flex-shrink-0">
         <div class="admin-brand d-flex align-items-center justify-content-between">
             <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-white text-decoration-none">
-                @if (file_exists(public_path('asset/img/LogoUntad.jpg')))
+                @if (file_exists(public_path('asset/img/LogoUntad.png')))
                     <img src="{{ asset('asset/img/LogoUntad.jpg') }}" alt="" width="36" height="36"
+                         class="rounded-circle bg-white p-1 object-fit-contain">
+                    <img src="{{ asset('asset/img/LogoIKL.jpeg') }}" alt="" width="36" height="36"
                          class="rounded-circle bg-white p-1 object-fit-contain">
                 @endif
                 <span class="fw-semibold letter-wide small">ADMIN PANEL</span>
@@ -42,6 +45,12 @@
                     <a href="{{ route('admin.dashboard') }}"
                        class="admin-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                         <i class="bi bi-speedometer2" aria-hidden="true"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.akreditasi.index') }}"
+                    class="admin-link {{ request()->routeIs('admin.akreditasi.*') ? 'active' : '' }}">
+                        <i class="bi bi-patch-check" aria-hidden="true"></i> Akreditasi
                     </a>
                 </li>
                 <li>
@@ -68,6 +77,18 @@
                     <a href="{{ route('admin.fasilitas.index') }}"
                     class="admin-link {{ request()->routeIs('admin.fasilitas.*') ? 'active' : '' }}">
                         <i class="bi bi-building" aria-hidden="true"></i> Fasilitas
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.gkm.index') }}"
+                    class="admin-link {{ request()->routeIs('admin.gkm.*') ? 'active' : '' }}">
+                        <i class="bi bi-award" aria-hidden="true"></i> Anggota GKM
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.dokumen-mutu.index') }}"
+                    class="admin-link {{ request()->routeIs('admin.dokumen-mutu.*') ? 'active' : '' }}">
+                        <i class="bi bi-file-earmark-check" aria-hidden="true"></i> Dokumen Mutu
                     </a>
                 </li>
             </ul>
@@ -115,5 +136,38 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 @stack('scripts')
+
+{{-- Script Bootstrap bawaan Anda di sini --}}
+
+    <script>
+    document.addEventListener('submit', function (e) {
+        const form = e.target;
+        if (!form.classList.contains('form-hapus')) return;
+
+        e.preventDefault();
+        const namaItem = form.dataset.nama || 'data ini';
+
+        Swal.fire({
+            title: 'Konfirmasi Hapus',
+            html: `Yakin ingin menghapus <strong>${namaItem}</strong>?`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc3545',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Ya, hapus',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+    });
+    </script>
+
+    @stack('scripts')
+</body>
+</html>
+
 </body>
 </html>

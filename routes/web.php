@@ -10,6 +10,7 @@ use App\Http\Controllers\Public\BeritaController;
 use App\Http\Controllers\Public\KontakController;
 use App\Http\Controllers\Public\FasilitasController;
 use App\Http\Controllers\Public\GkmController;
+use App\Http\Controllers\Public\MutuController;
 
 use App\Http\Controllers\Admin\DosenAdminController;
 use App\Http\Controllers\Admin\BeritaAdminController;
@@ -17,8 +18,10 @@ use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\KurikulumAdminController;
 use App\Http\Controllers\Admin\FasilitasAdminController;
 use App\Http\Controllers\Admin\GkmAdminController;
+use App\Http\Controllers\Admin\DokumenMutuAdminController;
+use App\Http\Controllers\Admin\AkreditasiAdminController;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('beranda');
 Route::get('/profil', [ProfilController::class, 'index'])->name('profil');
 Route::get('/akademik', [AkademikController::class, 'index'])->name('akademik');
 Route::get('/dosen', [DosenController::class, 'index'])->name('dosen');
@@ -27,6 +30,8 @@ Route::get('/berita/{berita:slug}', [BeritaController::class, 'show'])->name('be
 Route::get('/kontak', [KontakController::class, 'index'])->name('kontak');
 Route::get('/fasilitas', [FasilitasController::class, 'index'])->name('fasilitas');
 Route::get('/gkm', [GkmController::class, 'index'])->name('gkm');
+Route::get('/mutu', [MutuController::class, 'index'])->name('mutu');
+
 
 
 
@@ -41,7 +46,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('fasilitas', FasilitasAdminController::class)
     ->except(['show'])
     ->parameters(['fasilitas' => 'fasilitas']);
+    
     Route::resource('gkm', GkmAdminController::class)
     ->except(['show'])
     ->parameters(['gkm' => 'anggota']);
+
+    Route::resource('dokumen-mutu', DokumenMutuAdminController::class)
+        ->except(['show'])
+        ->parameters(['dokumen-mutu' => 'dokumen']);
+
+    Route::resource('akreditasi', AkreditasiAdminController::class)->except(['show']);
 });

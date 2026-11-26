@@ -8,10 +8,10 @@
 <section class="hero hero-foto hero-foto-mini hero-gelombang position-relative section text-center overflow-hidden"
          style="--hero-img: url('{{ asset('asset/img/hero.jpg') }}')">
     <div class="container pb-4 position-relative">
-        <h1 class="judul-hero fw-semibold anim-masuk">Profil Program Studi Ilmu Kelautan</h1>
+        <h1 class="judul-hero fw-semibold anim-masuk">Kontak &amp; Informasi Pendaftaran</h1>
         <div class="accent-line mx-auto my-3 anim-masuk" style="--delay:.15s"></div>
         <p class="lead mb-0 mx-auto anim-masuk" style="max-width: 700px; --delay:.3s; opacity:.92;">
-            Mengenal lebih dekat sejarah, visi, misi, dan tata kelola departemen di bawah naungan Universitas Tadulako.
+            Hubungi kami atau kunjungi tautan pendaftaran mahasiswa baru Universitas Tadulako.
         </p>
     </div>
     <svg class="gelombang" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
@@ -31,7 +31,7 @@
                     <div class="ikon-bulat"><i class="bi bi-geo-alt"></i></div>
                     <div>
                         <div class="kontak-label">Alamat</div>
-                        <div class="text-secondary">Kampus Bumi Tadulako Tondo, Jl. Soekarno Hatta Km. 9, Palu, Sulawesi Tengah.</div>
+                        <div class="text-secondary">Jalan Soekarno Hatta Kilometer 9 Tondo, Mantikulore, Palu 94119</div>
                     </div>
                 </div>
 
@@ -39,19 +39,30 @@
                     <div class="ikon-bulat"><i class="bi bi-envelope"></i></div>
                     <div>
                         <div class="kontak-label">Email</div>
-                        <a href="mailto:ilmukelautan@untad.ac.id" class="text-secondary text-decoration-none kontak-link">
-                            ilmukelautan@untad.ac.id
+                        <a href="mailto:ilmukelautanuntad@gmail.com" class="text-secondary text-decoration-none kontak-link">
+                            ilmukelautanuntad@gmail.com
                         </a>
                     </div>
                 </div>
 
                 <div class="kontak-item d-flex align-items-start gap-3 mb-4">
-                    <div class="ikon-bulat"><i class="bi bi-at"></i></div>
-                    <div>
-                        <div class="kontak-label">Media Sosial</div>
-                        <div class="text-secondary">@kelautan_untad</div>
-                    </div>
-                </div>
+    <div class="ikon-bulat"><i class="bi bi-share" aria-hidden="true"></i></div>
+    <div>
+        <div class="kontak-label">Media Sosial</div>
+        <div class="d-flex flex-column align-items-start gap-2 mt-1" translate="no">
+            <a href="https://www.instagram.com/ilmukelautan.untad" target="_blank" rel="noopener noreferrer"
+               class="sosmed-btn sosmed-ig" aria-label="Instagram @ilmukelautan.untad">
+                <i class="bi bi-instagram" aria-hidden="true"></i>
+                <span>@ilmukelautan.untad</span>
+            </a>
+            <a href="https://www.facebook.com/share/19s8xGumCr/" target="_blank" rel="noopener noreferrer"
+               class="sosmed-btn sosmed-fb" aria-label="Facebook Ilmu Kelautan Untad">
+                <i class="bi bi-facebook" aria-hidden="true"></i>
+                <span>Ilmu Kelautan Untad</span>
+            </a>
+        </div>
+    </div>
+</div>
 
                 <hr class="my-4">
 

@@ -3,18 +3,23 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AnggotaGkm extends Model
 {
-    protected $fillable = ['nama', 'jabatan', 'nip', 'email', 'foto', 'urutan'];
+    protected $fillable = ['dosen_id', 'jabatan'];
 
-    public function getFotoUrlAttribute(): string
+    public function dosen(): BelongsTo
     {
-        if ($this->foto && Storage::disk('public')->exists($this->foto)) {
-            return asset('storage/' . $this->foto);
-        }
-        return 'https://ui-avatars.com/api/?name=' . urlencode($this->nama)
-             . '&background=1D8FA6&color=fff&size=480';
+        return $this->belongsTo(Dosen::class);
+    }
+
+    public function scopeUrutPrioritas($query)
+    {
+        return $query
+            ->join('dosens', 'dosens.id', '=', 'anggota_gkms.dosen_id')
+            ->orderByRaw("CASE anggota_gkms.jabatan WHEN 'Ketua' THEN 1 WHEN 'Sekretaris' THEN 2 ELSE 3 END")
+            ->orderBy('dosens.nama')
+            ->select('anggota_gkms.*');
     }
 }

@@ -11,7 +11,6 @@ return new class extends Migration {
             $table->id();
             $table->string('nama');
             $table->string('bidang_keahlian');
-            $table->string('email');
             $table->string('foto')->nullable(); // Path foto di storage
             $table->timestamps();
         });
