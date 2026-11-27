@@ -68,11 +68,11 @@ class KurikulumAdminController extends Controller
 
     private function validasi(Request $request, ?int $abaikanId = null): array
     {
-        return$request->validate([
-            'kode' => 'required|string|max:50|unique:kurikulums,kode',
-            'nama' => 'required|string|max:255',
-            'semester' => 'required|numeric',
-            'sks' => 'required|numeric',
+        return $request->validate([
+            'kode'     => ['required', 'string', 'max:50', Rule::unique('kurikulums', 'kode')->ignore($abaikanId)],
+            'nama'     => 'required|string|max:255',
+            'semester' => 'required|integer|between:1,8',
+            'sks'      => 'required|integer|between:1,10',
         ]);
     }
 }

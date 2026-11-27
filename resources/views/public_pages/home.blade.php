@@ -12,8 +12,7 @@
         ['82%', '20px', '11s', '5s'],  ['93%', '28px', '14s', '8s'],
     ];
 
-    // Foto sejarah: sejarah.jpg bila ada, kalau tidak pakai hero.jpg
-    $fotoSejarah = file_exists(public_path('asset/img/sejarah.jpg')) ? 'asset/img/sejarah.jpg' : 'asset/img/hero.jpg';
+    $fotoSejarah = file_exists(public_path('asset/img/Sejarah.jpeg')) ? 'asset/img/Sejarah.jpeg' : 'asset/img/hero.jpg';
 
     $fokus = [
         ['bi-mortarboard-fill', 'Pendidikan', 'Pendidikan tinggi kelautan yang berkualitas dan profesional.'],

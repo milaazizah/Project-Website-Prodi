@@ -91,19 +91,30 @@
                         <i class="bi bi-file-earmark-check" aria-hidden="true"></i> Dokumen Mutu
                     </a>
                 </li>
+                
             </ul>
 
-            <div class="admin-menu-bawah">
-                <a href="/" target="_blank" rel="noopener" class="admin-link">
-                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Lihat Situs
-                </a>
-                {{-- Tombol logout dipasang setelah login dibuat:
-                <form action="{{ route('logout') }}" method="POST">@csrf
-                    <button class="admin-link w-100 border-0 bg-transparent text-start">
-                        <i class="bi bi-box-arrow-left"></i> Keluar
-                    </button>
-                </form> --}}
-            </div>
+            <ul class="nav flex-column admin-menu-bawah">
+                <li>
+                    <a href="{{ route('admin.profil.edit') }}"
+                    class="admin-link {{ request()->routeIs('admin.profil.*') ? 'active' : '' }}">
+                        <i class="bi bi-person-gear" aria-hidden="true"></i> Pengaturan Akun
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url('/') }}" target="_blank" class="admin-link">
+                        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Lihat Situs
+                    </a>
+                </li>
+                <li>
+                    <form action="{{ route('logout') }}" method="POST" class="form-logout">
+                        @csrf
+                        <button type="submit" class="admin-link w-100 border-0 bg-transparent text-start">
+                            <i class="bi bi-box-arrow-left" aria-hidden="true"></i> Keluar
+                        </button>
+                    </form>
+                </li>
+            </ul>
         </nav>
     </aside>
 
@@ -135,15 +146,13 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-@stack('scripts')
 
-{{-- Script Bootstrap bawaan Anda di sini --}}
+<script>
+document.addEventListener('submit', function (e) {
+    const form = e.target;
 
-    <script>
-    document.addEventListener('submit', function (e) {
-        const form = e.target;
-        if (!form.classList.contains('form-hapus')) return;
-
+    // Konfirmasi Hapus Data
+    if (form.classList.contains('form-hapus')) {
         e.preventDefault();
         const namaItem = form.dataset.nama || 'data ini';
 
@@ -162,12 +171,31 @@
                 form.submit();
             }
         });
-    });
-    </script>
+    }
 
-    @stack('scripts')
-</body>
-</html>
+    // Konfirmasi Logout
+    if (form.classList.contains('form-logout')) {
+        e.preventDefault();
 
+        Swal.fire({
+            title: 'Keluar dari Panel Admin?',
+            text: 'Sesi Anda akan diakhiri dan Anda perlu login kembali.',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#0B3C5D',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Ya, keluar',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+    }
+});
+</script>
+
+@stack('scripts')
 </body>
 </html>
