@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\Berita; // Aktifkan nanti jika model Berita sudah dibuat
+use App\Models\Berita; 
 use Illuminate\Http\Request;
 
 class BeritaController extends Controller
@@ -23,7 +23,6 @@ class BeritaController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        // Galeri otomatis dari gambar berita terbaru
         $galeri = Berita::whereNotNull('gambar')->latest()->take(6)->get();
 
         return view('public_pages.berita.index', [

@@ -56,7 +56,7 @@ class DosenAdminController extends Controller
             $this->hapusFoto($dosen);
             $data['foto'] = $request->file('foto')->store('dosen', 'public');
         } else {
-            unset($data['foto']);   // tidak upload baru: pertahankan foto lama
+            unset($data['foto']);  
         }
 
         $dosen->update($data);

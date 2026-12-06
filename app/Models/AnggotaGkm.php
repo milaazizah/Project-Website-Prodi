@@ -38,7 +38,6 @@ class AnggotaGkm extends Model
              . '&background=1D8FA6&color=fff&size=480';
     }
 
-    /** Ketua, Sekretaris, lalu Anggota; sesama jabatan diurutkan abjad nama. */
     public function scopeUrutPrioritas($query)
     {
         return $query

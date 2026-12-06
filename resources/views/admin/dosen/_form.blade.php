@@ -1,11 +1,11 @@
-@if($errors->any())
+@if ($errors->any())
     <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
         <div class="d-flex align-items-start gap-2">
             <i class="bi bi-exclamation-triangle-fill fs-5 mt-1 flex-shrink-0" aria-hidden="true"></i>
             <div>
                 <div class="fw-semibold">Periksa kembali isian Anda:</div>
                 <ul class="mb-0 small mt-1">
-                    @foreach($errors->all() as $error)
+                    @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
                 </ul>
@@ -33,9 +33,8 @@
                     <i class="bi bi-person-badge" aria-hidden="true"></i>
                 </span>
                 <input type="text" id="nama" name="nama" required maxlength="255"
-                       class="form-control @error('nama') is-invalid @enderror"
-                       value="{{ old('nama', $dosen->nama ?? '') }}"
-                       placeholder="Nama lengkap beserta gelar">
+                    class="form-control @error('nama') is-invalid @enderror"
+                    value="{{ old('nama', $dosen->nama ?? '') }}" placeholder="Nama lengkap beserta gelar">
                 @error('nama')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -52,16 +51,16 @@
                         <i class="bi bi-mortarboard" aria-hidden="true"></i>
                     </span>
                     <input type="text" id="bidang_keahlian" name="bidang_keahlian" required maxlength="255"
-                           class="form-control @error('bidang_keahlian') is-invalid @enderror"
-                           value="{{ old('bidang_keahlian', $dosen->bidang_keahlian ?? '') }}"
-                           placeholder="Bidang keahlian">
+                        class="form-control @error('bidang_keahlian') is-invalid @enderror"
+                        value="{{ old('bidang_keahlian', $dosen->bidang_keahlian ?? '') }}"
+                        placeholder="Bidang keahlian">
                     @error('bidang_keahlian')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
             </div>
 
-            
+
         </div>
 
         <div class="mb-4">
@@ -71,13 +70,13 @@
 
             <div class="p-3 border rounded-3 bg-light d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
                 <div class="d-flex align-items-center justify-content-center rounded-circle bg-white border shadow-sm overflow-hidden flex-shrink-0"
-                     style="width: 84px; height: 84px;" id="previewBox">
-                    @if(!empty($dosen))
-                        <img src="{{ $dosen->foto_url }}" alt="Foto saat ini"
-                             id="previewImg" class="w-100 h-100 object-fit-cover">
+                    style="width: 84px; height: 84px;" id="previewBox">
+                    @if (!empty($dosen))
+                        <img src="{{ $dosen->foto_url }}" alt="Foto saat ini" id="previewImg"
+                            class="w-100 h-100 object-fit-cover">
                     @else
-                        <img src="" alt="Pratinjau foto" id="previewImg"
-                             class="w-100 h-100 object-fit-cover" hidden>
+                        <img src="" alt="Pratinjau foto" id="previewImg" class="w-100 h-100 object-fit-cover"
+                            hidden>
                         <span id="previewKosong" class="text-secondary fs-3">
                             <i class="bi bi-person" aria-hidden="true"></i>
                         </span>
@@ -86,13 +85,13 @@
 
                 <div class="flex-grow-1 w-100">
                     <input type="file" id="foto" name="foto" accept="image/jpeg,image/png"
-                           class="form-control bg-white @error('foto') is-invalid @enderror">
+                        class="form-control bg-white @error('foto') is-invalid @enderror">
                     @error('foto')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                     <div class="form-text mb-0">
                         Format JPG atau PNG, maksimal 2 MB.
-                        @if(!empty($dosen?->foto))
+                        @if (!empty($dosen?->foto))
                             Biarkan kosong jika tidak ingin mengganti foto.
                         @endif
                     </div>
@@ -112,21 +111,21 @@
 </div>
 
 @push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const inputFoto = document.getElementById('foto');
-        const img = document.getElementById('previewImg');
-        const kosong = document.getElementById('previewKosong');
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputFoto = document.getElementById('foto');
+            const img = document.getElementById('previewImg');
+            const kosong = document.getElementById('previewKosong');
 
-        if (inputFoto && img) {
-            inputFoto.addEventListener('change', function () {
-                const file = this.files[0];
-                if (!file) return;
-                img.src = URL.createObjectURL(file);
-                img.hidden = false;
-                if (kosong) kosong.hidden = true;
-            });
-        }
-    });
-</script>
+            if (inputFoto && img) {
+                inputFoto.addEventListener('change', function() {
+                    const file = this.files[0];
+                    if (!file) return;
+                    img.src = URL.createObjectURL(file);
+                    img.hidden = false;
+                    if (kosong) kosong.hidden = true;
+                });
+            }
+        });
+    </script>
 @endpush

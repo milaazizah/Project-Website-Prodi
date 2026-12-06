@@ -10,7 +10,6 @@ class Dosen extends Model
 {
     protected $fillable = ['nama', 'bidang_keahlian', 'foto'];
 
-    /** URL foto; bila kosong atau file hilang, pakai avatar inisial. */
     public function getFotoUrlAttribute(): string
     {
         if ($this->foto && $this->foto !== 'dosen/default.jpg'

@@ -1,11 +1,11 @@
-@if($errors->any())
+@if ($errors->any())
     <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
         <div class="d-flex align-items-start gap-2">
             <i class="bi bi-exclamation-triangle-fill fs-5 mt-1 flex-shrink-0" aria-hidden="true"></i>
             <div>
                 <div class="fw-semibold">Periksa kembali isian Anda:</div>
                 <ul class="mb-0 small mt-1">
-                    @foreach($errors->all() as $error)
+                    @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
                 </ul>
@@ -27,9 +27,9 @@
                         <i class="bi bi-type" aria-hidden="true"></i>
                     </span>
                     <input type="text" id="juduls" name="juduls" required maxlength="255"
-                           class="form-control @error('juduls') is-invalid @enderror"
-                           value="{{ old('juduls', $berita->juduls ?? '') }}"
-                           placeholder="Masukkan judul berita atau kegiatan...">
+                        class="form-control @error('juduls') is-invalid @enderror"
+                        value="{{ old('juduls', $berita->juduls ?? '') }}"
+                        placeholder="Masukkan judul berita atau kegiatan...">
                     @error('juduls')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -45,9 +45,9 @@
                         <i class="bi bi-tag" aria-hidden="true"></i>
                     </span>
                     <select id="kategori" name="kategori" required
-                            class="form-select @error('kategori') is-invalid @enderror">
+                        class="form-select @error('kategori') is-invalid @enderror">
                         <option value="">Pilih kategori...</option>
-                        @foreach($daftarKategori as $kat)
+                        @foreach ($daftarKategori as $kat)
                             <option value="{{ $kat }}" @selected(old('kategori', $berita->kategori ?? '') === $kat)>
                                 {{ $kat }}
                             </option>
@@ -65,8 +65,7 @@
                 Isi Konten Berita <span class="text-danger">*</span>
             </label>
             <textarea id="konten" name="konten" rows="8" required
-                      class="form-control @error('konten') is-invalid @enderror"
-                      placeholder="Tuliskan isi berita lengkap di sini...">{{ old('konten', $berita->konten ?? '') }}</textarea>
+                class="form-control @error('konten') is-invalid @enderror" placeholder="Tuliskan isi berita lengkap di sini...">{{ old('konten', $berita->konten ?? '') }}</textarea>
             <div class="d-flex justify-content-between align-items-center mt-1">
                 @error('konten')
                     <div class="invalid-feedback d-block mt-0">{{ $message }}</div>
@@ -79,18 +78,19 @@
 
         <div class="mb-4">
             <label for="gambar" class="form-label fw-semibold text-dark">
-                Foto / Gambar Utama <span class="badge text-bg-light border text-secondary fw-normal ms-1">Opsional</span>
+                Foto / Gambar Utama <span
+                    class="badge text-bg-light border text-secondary fw-normal ms-1">Opsional</span>
             </label>
 
             <div class="p-3 border rounded-3 bg-light d-flex flex-column flex-sm-row gap-3 align-items-sm-center">
                 <div class="d-flex align-items-center justify-content-center rounded-3 bg-white border overflow-hidden flex-shrink-0"
-                     style="width: 112px; height: 84px;" id="previewBox">
-                    @if(!empty($berita->gambar))
-                        <img src="{{ asset('storage/' . $berita->gambar) }}" alt="Gambar saat ini"
-                             id="previewImg" class="w-100 h-100 object-fit-cover">
+                    style="width: 112px; height: 84px;" id="previewBox">
+                    @if (!empty($berita->gambar))
+                        <img src="{{ asset('storage/' . $berita->gambar) }}" alt="Gambar saat ini" id="previewImg"
+                            class="w-100 h-100 object-fit-cover">
                     @else
-                        <img src="" alt="Pratinjau gambar" id="previewImg"
-                             class="w-100 h-100 object-fit-cover" hidden>
+                        <img src="" alt="Pratinjau gambar" id="previewImg" class="w-100 h-100 object-fit-cover"
+                            hidden>
                         <span id="previewKosong" class="text-secondary fs-4">
                             <i class="bi bi-image" aria-hidden="true"></i>
                         </span>
@@ -99,13 +99,13 @@
 
                 <div class="flex-grow-1 w-100">
                     <input type="file" id="gambar" name="gambar" accept="image/jpeg,image/png"
-                           class="form-control bg-white @error('gambar') is-invalid @enderror">
+                        class="form-control bg-white @error('gambar') is-invalid @enderror">
                     @error('gambar')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                     <div class="form-text mb-0">
                         Format JPG atau PNG, maksimal 2 MB.
-                        @if(!empty($berita->gambar))
+                        @if (!empty($berita->gambar))
                             Biarkan kosong jika tidak ingin mengganti gambar.
                         @endif
                     </div>
@@ -125,31 +125,31 @@
 </div>
 
 @push('scripts')
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const inputGambar = document.getElementById('gambar');
-        const img = document.getElementById('previewImg');
-        const kosong = document.getElementById('previewKosong');
-        const konten = document.getElementById('konten');
-        const jumlahKarakter = document.getElementById('jumlahKarakter');
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputGambar = document.getElementById('gambar');
+            const img = document.getElementById('previewImg');
+            const kosong = document.getElementById('previewKosong');
+            const konten = document.getElementById('konten');
+            const jumlahKarakter = document.getElementById('jumlahKarakter');
 
-        if (inputGambar && img) {
-            inputGambar.addEventListener('change', function () {
-                const file = this.files[0];
-                if (!file) return;
-                img.src = URL.createObjectURL(file);
-                img.hidden = false;
-                if (kosong) kosong.hidden = true;
-            });
-        }
+            if (inputGambar && img) {
+                inputGambar.addEventListener('change', function() {
+                    const file = this.files[0];
+                    if (!file) return;
+                    img.src = URL.createObjectURL(file);
+                    img.hidden = false;
+                    if (kosong) kosong.hidden = true;
+                });
+            }
 
-        if (konten && jumlahKarakter) {
-            const perbaruiJumlah = function () {
-                jumlahKarakter.textContent = konten.value.length.toLocaleString('id-ID') + ' karakter';
-            };
-            perbaruiJumlah();
-            konten.addEventListener('input', perbaruiJumlah);
-        }
-    });
-</script>
+            if (konten && jumlahKarakter) {
+                const perbaruiJumlah = function() {
+                    jumlahKarakter.textContent = konten.value.length.toLocaleString('id-ID') + ' karakter';
+                };
+                perbaruiJumlah();
+                konten.addEventListener('input', perbaruiJumlah);
+            }
+        });
+    </script>
 @endpush

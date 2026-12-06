@@ -24,7 +24,6 @@ class KurikulumAdminController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        // Ringkasan per semester (jumlah mata kuliah dan total SKS)
         $ringkasan = Kurikulum::selectRaw('semester, COUNT(*) as jumlah, SUM(sks) as total')
             ->groupBy('semester')->orderBy('semester')->get();
 

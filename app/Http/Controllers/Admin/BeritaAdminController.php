@@ -21,14 +21,13 @@ class BeritaAdminController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        // Mengambil berita yang memiliki gambar untuk galeri (atau ganti sesuai Model Galeri Anda)
         $galeri = Berita::whereNotNull('gambar')->latest()->take(6)->get();
 
         return view('admin.berita.index', [
             'beritas'        => $beritas,
             'daftarKategori' => self::KATEGORI,
             'kategoriAktif'  => $request->query('kategori', ''),
-            'galeri'         => $galeri, // <--- TAMBAHKAN BARIS INI!
+            'galeri'         => $galeri, 
         ]);
     }
 
@@ -70,7 +69,7 @@ class BeritaAdminController extends Controller
             }
             $data['gambar'] = $request->file('gambar')->store('berita', 'public');
         } else {
-            unset($data['gambar']);   // tidak upload baru: pertahankan gambar lama
+            unset($data['gambar']);   
         }
 
         $berita->update($data);

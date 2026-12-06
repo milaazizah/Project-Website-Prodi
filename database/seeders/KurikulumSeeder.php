@@ -13,7 +13,6 @@ class KurikulumSeeder extends Seeder
      */
     public function run(): void
     {
-        // Format: semester => [ [nama, kode, sks], ... ]  (DATA CONTOH)
         $data = [
             1 => [
                 ['Pendidikan Agama', 'PCR412201', 2], ['Pancasila', 'PCR412202', 2],

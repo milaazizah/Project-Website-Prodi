@@ -1,11 +1,11 @@
-@if($errors->any())
+@if ($errors->any())
     <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
         <div class="d-flex align-items-start gap-2">
             <i class="bi bi-exclamation-triangle-fill fs-5 mt-1 flex-shrink-0" aria-hidden="true"></i>
             <div>
                 <div class="fw-semibold">Periksa kembali isian Anda:</div>
                 <ul class="mb-0 small mt-1">
-                    @foreach($errors->all() as $e)
+                    @foreach ($errors->all() as $e)
                         <li>{{ $e }}</li>
                     @endforeach
                 </ul>
@@ -27,9 +27,8 @@
                         <i class="bi bi-building" aria-hidden="true"></i>
                     </span>
                     <input type="text" id="nama" name="nama" required maxlength="255"
-                           class="form-control @error('nama') is-invalid @enderror"
-                           value="{{ old('nama', $fasilitas->nama ?? '') }}"
-                           placeholder="Nama fasilitas">
+                        class="form-control @error('nama') is-invalid @enderror"
+                        value="{{ old('nama', $fasilitas->nama ?? '') }}" placeholder="Nama fasilitas">
                     @error('nama')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -45,9 +44,9 @@
                         <i class="bi bi-tag" aria-hidden="true"></i>
                     </span>
                     <select id="kategori" name="kategori" required
-                            class="form-select @error('kategori') is-invalid @enderror">
+                        class="form-select @error('kategori') is-invalid @enderror">
                         <option value="">Pilih kategori</option>
-                        @foreach(\App\Http\Controllers\Admin\FasilitasAdminController::KATEGORI as $k)
+                        @foreach (\App\Http\Controllers\Admin\FasilitasAdminController::KATEGORI as $k)
                             <option value="{{ $k }}" @selected(old('kategori', $fasilitas->kategori ?? '') === $k)>
                                 {{ $k }}
                             </option>
@@ -65,8 +64,7 @@
                 Deskripsi <span class="badge text-bg-light border text-secondary fw-normal ms-1">Opsional</span>
             </label>
             <textarea id="deskripsi" name="deskripsi" rows="4" maxlength="2000"
-                      class="form-control @error('deskripsi') is-invalid @enderror"
-                      placeholder="Deskripsi fasilitas">{{ old('deskripsi', $fasilitas->deskripsi ?? '') }}</textarea>
+                class="form-control @error('deskripsi') is-invalid @enderror" placeholder="Deskripsi fasilitas">{{ old('deskripsi', $fasilitas->deskripsi ?? '') }}</textarea>
             @error('deskripsi')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
@@ -78,21 +76,21 @@
             </label>
 
             <div class="p-3 border rounded-3 bg-light">
-                @if(!empty($fasilitas->gambar))
+                @if (!empty($fasilitas->gambar))
                     <div class="mb-3">
                         <img src="{{ asset('storage/' . $fasilitas->gambar) }}" alt="Foto saat ini"
-                             class="rounded-3 border bg-white object-fit-cover" style="max-height: 160px;">
+                            class="rounded-3 border bg-white object-fit-cover" style="max-height: 160px;">
                     </div>
                 @endif
 
                 <input type="file" id="gambar" name="gambar" accept="image/jpeg,image/png,image/webp"
-                       class="form-control bg-white @error('gambar') is-invalid @enderror">
+                    class="form-control bg-white @error('gambar') is-invalid @enderror">
                 @error('gambar')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
                 <div class="form-text mb-0">
                     JPG, PNG, atau WebP, maksimal 3 MB.
-                    @if(!empty($fasilitas))
+                    @if (!empty($fasilitas))
                         Kosongkan jika tidak ingin mengganti.
                     @endif
                 </div>
